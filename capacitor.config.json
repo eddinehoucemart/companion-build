@@ -1,0 +1,6 @@
+{
+  "appId": "com.companion.seniors",
+  "appName": "Companion",
+  "webDir": "www",
+  "plugins": { "LocalNotifications": { "iconColor": "#6B33A6" } }
+}
