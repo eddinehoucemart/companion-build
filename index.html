@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Companion</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6EBF5;--bg2:#E9DCF6;--bg3:#FCE3D4;--ink:#2B1740;--mut:#6D5A82;--card:#FFFFFFDD;--pri:#6B33A6;--pri2:#8E5CC7;--onpri:#fff;--deep:#4A2178;--lav:#DCC8F0;--pk:#F9A87E;--cr:#FDE9D6;--bad:#C0392B;--onbad:#fff;--line:#E2D2F0;--nav:#FFFFFFF2;color-scheme:light;box-sizing:border-box;padding-top:max(env(safe-area-inset-top,0px),28px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1A0F26;--bg2:#241337;--bg3:#2E1B2D;--ink:#F3EAF8;--mut:#BBA6CF;--card:#2B1B3DE6;--pri:#B793DD;--pri2:#9A6FD0;--onpri:#1A0F26;--deep:#E3D2F5;--lav:#43305A;--cr:#3A2630;--bad:#FF8A80;--onbad:#1A0F26;--line:#43305A;--nav:#241337F2;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1A0F26;--bg2:#241337;--bg3:#2E1B2D;--ink:#F3EAF8;--mut:#BBA6CF;--card:#2B1B3DE6;--pri:#B793DD;--pri2:#9A6FD0;--onpri:#1A0F26;--deep:#E3D2F5;--lav:#43305A;--cr:#3A2630;--bad:#FF8A80;--onbad:#1A0F26;--line:#43305A;--nav:#241337F2;color-scheme:dark}
+*{box-sizing:border-box}
+html{font-size:21px;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;color:var(--ink);background:linear-gradient(180deg,var(--bg2),var(--bg) 45%,var(--bg3)) fixed;font:400 1rem/1.45 'Inter','Noto Sans Arabic',Tahoma,sans-serif}
+main{max-width:34rem;margin:0 auto;padding:.8rem 1rem 7rem}
+h1,h2,.brand,.nav button,.pill,.tile,.b,.tap b,.av{font-family:'Poppins','Noto Sans Arabic',Tahoma,sans-serif}
+h1{font-size:1.55rem;line-height:1.25;margin:.4rem 0;color:var(--deep)}
+h2{font-size:1.15rem;margin:1.2rem 0 .3rem;color:var(--deep)}
+button,input,select{font-family:inherit;color:var(--ink)}
+small{display:block;color:var(--mut);font-size:.8rem}
+.mut{color:var(--mut)}.ctr,.hero,.tap{text-align:center}.grow{flex:1;min-width:0}
+.brand{display:flex;align-items:center;justify-content:center;gap:.4rem;font-weight:700;font-size:1.3rem;color:var(--deep)}
+.av{width:5rem;height:5rem;border-radius:50%;margin:.6rem auto;display:grid;place-items:center;font-weight:700;font-size:2rem;color:var(--deep);background:linear-gradient(135deg,var(--lav),var(--pk));border:4px solid var(--card)}
+.av.sm{width:2.8rem;height:2.8rem;margin:0;font-size:1.1rem;border-width:2px;flex:none}
+#mic{display:grid;place-items:center;width:10.5rem;height:10.5rem;margin:1rem auto .8rem;border:0;border-radius:50%;color:var(--onpri);background:radial-gradient(circle at 35% 30%,var(--pri2),var(--pri));box-shadow:0 0 0 .8rem var(--lav),0 10px 28px #4a217855}
+#mic.on{animation:p 1.2s infinite alternate}
+@keyframes p{to{box-shadow:0 0 0 1.5rem transparent,0 10px 28px #4a217855}}
+.tap{margin:.2rem 0 1rem}.tap b{display:block;font-size:1.3rem;color:var(--deep)}.tap span{color:var(--mut);display:block;min-height:1.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(6.4rem,1fr));gap:.6rem}
+.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.25rem;min-height:6.4rem;padding:.6rem .4rem;border:2px solid transparent;border-radius:1.1rem;background:var(--card);font-size:.8rem;font-weight:600;text-align:center;box-shadow:0 2px 10px #4a217820}
+.tile i,.ico{font-style:normal;font-size:1.9rem;line-height:1.2}.ico{font-size:1.5rem;width:2.2rem;text-align:center}
+.tile.sos{border-color:var(--bad)}
+.card{background:var(--card);border-radius:1.1rem;padding:.2rem .9rem;box-shadow:0 2px 10px #4a217820;margin:.6rem 0}.card.pad{padding:.8rem .9rem}
+.li{display:flex;align-items:center;gap:.7rem;padding:.7rem 0;border-bottom:1px solid var(--line)}.li:last-child{border:0}
+.rowb{width:100%;border:0;background:none;text-align:start;font:inherit}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+.plus,.call{width:2.8rem;height:2.8rem;flex:none;border-radius:50%;border:0;background:var(--pri);color:var(--onpri);display:grid;place-items:center;font-size:1.7rem;line-height:1}
+.x{border:0;background:none;color:var(--mut);font-size:1.4rem;min-width:2.4rem;min-height:2.4rem}.x.on{color:var(--bad);font-size:.8rem;font-weight:700}
+.pills{display:flex;gap:.4rem;flex-wrap:wrap;margin:.4rem 0}
+.pill,.back{border:0;border-radius:2rem;padding:.4rem 1rem;background:var(--lav);color:var(--deep);font-weight:600;font-size:.85rem}
+.pill[aria-pressed=true]{background:var(--pri);color:var(--onpri)}.back{margin-bottom:.6rem;font-size:.9rem}
+.sw{width:3rem;height:1.7rem;flex:none;border:0;border-radius:1rem;background:var(--mut);position:relative}
+.sw::after{content:"";position:absolute;top:.2rem;inset-inline-start:.2rem;width:1.3rem;height:1.3rem;border-radius:50%;background:var(--onpri)}
+.sw[aria-checked=true]{background:var(--pri)}.sw[aria-checked=true]::after{inset-inline-start:1.5rem}
+.b{display:flex;width:100%;align-items:center;justify-content:center;gap:.5rem;min-height:3.6rem;margin:.6rem 0;padding:.6rem 1rem;border:0;border-radius:2rem;background:var(--pri);color:var(--onpri);font-weight:600;font-size:1.05rem}
+.b.bad{background:var(--bad);color:var(--onbad)}.b.alt{background:var(--card);color:var(--deep);border:2px solid var(--lav)}.b:disabled{opacity:.45}
+.faces{display:flex;gap:.6rem;margin:.8rem 0}
+.face{flex:1;display:flex;flex-direction:column;align-items:center;gap:.2rem;padding:.8rem .3rem;border:3px solid transparent;border-radius:1.1rem;background:var(--card);font-weight:600;font-size:.85rem}
+.face i{font-style:normal;font-size:2.6rem;line-height:1.2}.face[aria-pressed=true]{border-color:var(--pri)}
+.heart{color:var(--bad)}
+.alert{background:var(--cr);border:2px solid var(--pk);border-radius:1.1rem;padding:.8rem 1rem;margin:.8rem 0}
+label{display:block;font-weight:600;margin:.4rem 0}
+input,select{width:100%;font-size:1rem;padding:.65rem .8rem;border:2px solid var(--line);border-radius:.8rem;background:var(--card);margin:.2rem 0 .6rem}
+input[type=tel]{direction:ltr}
+.nav{position:fixed;inset-inline:0;bottom:0;display:flex;background:var(--nav);border-top:1px solid var(--line);padding:.3rem .2rem calc(.3rem + max(env(safe-area-inset-bottom,0px),16px));backdrop-filter:blur(8px)}
+.nav button{flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:.1rem;font-size:.68rem;font-weight:500;color:var(--mut);min-height:3.4rem}
+.nav button[aria-current=page]{color:var(--pri);font-weight:600}
+[dir=rtl] .chev{display:inline-block;transform:scaleX(-1)}
+ol{padding-inline-start:1.4rem}li{margin:.4rem 0}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--pri);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let S=null;try{S=JSON.parse(localStorage.getItem('mv'))}catch(e){}
+S=S||{name:'',c:[{n:'',t:''},{n:'',t:''}],urg:'',meds:[],ck:{},tk:{}};
+const nl=(navigator.language||'fr').slice(0,2).toLowerCase();S.lang=S.lang||(['en','ar'].includes(nl)?nl:'fr');
+const applyLang=()=>{document.documentElement.lang=S.lang;document.documentElement.dir=S.lang==='ar'?'rtl':'ltr'};applyLang();
+let _st;const save=()=>{try{localStorage.setItem('mv',JSON.stringify(S))}catch(e){}clearTimeout(_st);_st=setTimeout(()=>sched(),800)};
+S.rem=S.rem||(S.meds||[]).filter(m=>m.n).map((m,i)=>({id:i+1,n:m.n,t:m.t,k:'med',on:true}));
+S.c=(S.c||[]).filter(c=>c.n||c.t);S.sz=S.sz??1;
+const applySz=()=>{document.documentElement.style.fontSize=[18,21,25][S.sz]+'px'};applySz();
+const on=k=>S[k]!==false;
+const AR={'Retour':'رجوع','Très bien':'بخير جدا','Pas très bien':'لست بخير','J’ai besoin d’aide':'أحتاج مساعدة','Bonjour':'صباح الخير','Bon après-midi':'نهارك سعيد','Bonsoir':'مساء الخير','Réglages':'الإعدادات','C’est l’heure : ':'حان الوقت: ','J’ai pris ':'أخذت ','Parler':'تحدثي','Comment allez-vous ?':'كيف حالك اليوم؟','Merci. Aujourd’hui : ':'شكرا. اليوم: ','Mes médicaments':'أدويتي','Appeler ':'اتصلي بـ ','un proche':'أحد المقرّبين','Pris':'تم أخذه','J’ai pris':'أخذته','Aucun médicament. Un proche peut les ajouter dans les Réglages.':'لا توجد أدوية. يمكن لأحد أقاربك إضافتها في الإعدادات.','Envoyer un message à ':'أرسلي رسالة إلى ','Je suis là':'أنا هنا','Appuyez sur un bouton pour prévenir quelqu’un.':'اضغطي على زر لإبلاغ أحد.','Urgence : appeler le ':'طوارئ: اتصلي بـ ','Aucun contact enregistré. Un proche doit ouvrir les Réglages.':'لا توجد جهات اتصال. على أحد أقاربك فتح الإعدادات.','À remplir par un proche.':'يملؤها أحد الأقارب.','Prénom':'الاسم','Proche ':'قريب ','Nom':'الاسم','Téléphone':'الهاتف','Numéro d’urgence du pays':'رقم الطوارئ في بلدك','Médicaments (nom et heure)':'الأدوية (الاسم والوقت)','Médicament ':'دواء ','Heure ':'الوقت ','Enregistrer':'حفظ','Les réglages sont enregistrés.':'تم حفظ الإعدادات.','Très bien, c’est noté.':'حسنا، تم تسجيل ذلك.','Je suis contente de l’entendre.':'يسعدني سماع ذلك.','Je suis désolée. Vous pouvez appeler quelqu’un avec les boutons.':'يؤسفني ذلك. يمكنك الاتصال بأحد باستخدام الأزرار.','Bonjour, je ne me sens pas bien. Pouvez-vous m’appeler ?':'مرحبا، لا أشعر أنني بخير. هل يمكنك الاتصال بي؟','J’appelle ':'أتصل بـ ',' à ':' في ','Vos médicaments : ':'أدويتك: ','Je n’ai pas de médicament enregistré.':'لا توجد أدوية مسجلة.','Je suis là. Appuyez sur un bouton pour prévenir quelqu’un.':'أنا هنا. اضغطي على زر لإبلاغ أحد.','Je n’ai pas compris. Dites : appelle un proche, mes médicaments, ou j’ai besoin d’aide.':'لم أفهم. قولي: اتصلي بقريب، أدويتي، أو أحتاج مساعدة.','La voix ne marche pas ici. Utilisez les gros boutons.':'الصوت لا يعمل هنا. استعملي الأزرار الكبيرة.','Je n’ai pas entendu. Appuyez et parlez.':'لم أسمعك. اضغطي وتحدثي.','Je vous écoute…':'أنا أستمع…','C’est l’heure de prendre ':'حان وقت أخذ '};
+const T=(f,e,a)=>S.lang==='en'?e:S.lang==='ar'?(a||AR[f]||f):f,L=()=>({fr:'fr-FR',en:'en-US',ar:'ar-SA'})[S.lang];
+const D=()=>new Date().toLocaleDateString('sv'),hm=()=>new Date().toTimeString().slice(0,5);
+const say=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=L();u.rate=.85;speechSynthesis.speak(u)}catch(e){}};
+let view=S.name?'home':'set',msg='',said={},last='';
+const go=v=>{view=v;render()};
+const num=t=>String(t).replace(/[^\d+]/g,'');
+const due=()=>S.nf===false?[]:S.rem.filter(m=>m.k==='med'&&m.on!==false&&m.n&&m.t&&m.t<=hm()&&!S.tk[D()+':'+m.id]).map(m=>({...m,i:m.id}));
+let flt='all',pick='',armed='';
+const back=(v='home')=>`<button class="back" onclick="go('${v}')">${T('Retour','Back')}</button>`;
+const lab=()=>({good:T('Très bien','Good'),okay:T('Moyen','Okay','عادي'),notgood:T('Pas très bien','Not well'),help:T('J’ai besoin d’aide','I need help')});
+const IC={home:'<path d="M3 11l9-8 9 8M5 10v10h14V10"/>',rem:'<path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/>',chk:'<path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/>',fam:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-4 3-6 6-6s6 2 6 6M15 14c3 0 6 1.5 6 5"/>',set:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',tel:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>'};
+const ic=(k,z=24)=>`<svg viewBox="0 0 24 24" width="${z}" height="${z}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`;
+const nav=()=>{const c={faq:'set',lang:'set',add:'rem',addc:'fam',help:'home'}[view]||view;return `<nav class="nav">${[['home','Accueil','Home','الرئيسية'],['rem','Rappels','Reminders','التذكيرات'],['chk','Santé','Health','الصحة'],['fam','Famille','Family','العائلة'],['set','Réglages','Settings']].map(([v,f,e,a])=>`<button onclick="go('${v}')"${c===v?' aria-current="page"':''}>${ic(v)}${T(f,e,a)}</button>`).join('')}</nav>`};
+const xb=(t,id)=>{const a=armed===t+id;return `<button class="x${a?' on':''}" aria-label="${T('Supprimer','Delete','حذف')}" onclick="del('${t}',${id})">${a?T('Supprimer ?','Delete?','حذف؟'):'×'}</button>`};
+const when=m=>m.k==='med'?T('Tous les jours à ','Every day at ','كل يوم عند ')+m.t:(m.d?new Date(m.d).toLocaleString(S.lang==='ar'?'ar-TN':L(),{dateStyle:'medium',timeStyle:'short'}):'');
+const sw=(k,l)=>`<div class="li"><div class="grow"><b>${l}</b></div><button class="sw" role="switch" aria-checked="${on(k)}" aria-label="${l}" onclick="S.${k}=!on('${k}');save();render(1)"></button></div>`;
+function setLang(l){S.lang=l;applyLang();msg='';save();go('set')}
+function vHome(){
+ const h=new Date().getHours(),g=h<12?T('Bonjour','Good morning'):h<18?T('Bon après-midi','Good afternoon'):T('Bonsoir','Good evening'),ck=S.ck[D()];
+ const tile=(f,e,l,x='')=>`<button class="tile ${x}" onclick="${f}"><i>${e}</i>${l}</button>`;
+ return `<div class="brand"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path d="M16 28S3 20 3 11a6.5 6.5 0 0 1 13-2 6.5 6.5 0 0 1 13 2c0 9-13 17-13 17z" fill="var(--pri)"/><path d="M16 22c0-6 4-9 8-9-1 5-4 8-8 9z" fill="var(--pk)"/></svg>Companion</div>
+ <div class="hero"><div class="av">${esc((S.name||'C')[0].toUpperCase())}</div><h1>${g}${S.name?', '+esc(S.name):''}${S.lang==='fr'?'\u00a0':''}!</h1><p class="mut">${T('Comment allez-vous aujourd’hui ?','How are you feeling today?','كيف حالك اليوم؟')}</p></div>
+ ${due().map(m=>`<div class="alert"><b>${T('C’est l’heure : ','It’s time: ')}${esc(m.n)}</b><button class="b" onclick="take(${m.i})">${T('J’ai pris ','I took ')}${esc(m.n)}</button></div>`).join('')}
+ <button id="mic" onclick="listen()" aria-label="${T('Parler','Talk')}">${ic('mic',72)}</button>
+ <p class="tap"><b>${T('Appuyez pour parler','Tap to Talk','اضغطي للتحدث')}</b><span id="st" role="status">${esc(msg||T('Parlez, demandez, ou appelez à l’aide','Talk, ask, or get help','تحدثي، اسألي، أو اطلبي المساعدة'))}</span></p>
+ <div class="grid">${tile("flt='med';go('rem')",'💊',T('Rappel de médicaments','Medication Reminder','تذكير الأدوية'))}${tile("flt='appt';go('rem')",'📅',T('Rendez-vous','Appointments','المواعيد'))}${tile("go('fam')",'👨‍👩‍👧',T('Appeler un proche','Call a Loved One','اتصال بقريب'))}${S.cd!==false?tile("go('chk')",'❤️',T('Bilan du jour','Daily Check-In','الاطمئنان اليومي')+(ck?' ✓':'')):''}${tile("go('help')",'🆘',T('J’ai besoin d’aide','I need help'),'sos')}${tile('sayTime()','🕒',T('Quelle heure ?','What time is it?','كم الساعة؟'))}</div>`+nav();
+}
+function vRem(){
+ const l=S.rem.filter(m=>flt==='all'||m.k===flt),P=[['all','Tous','All','الكل'],['med','Médicaments','Medication','الأدوية'],['appt','Rendez-vous','Appointments','المواعيد']];
+ return `<div class="bar"><h1>${T('Rappels','Reminders','التذكيرات')}</h1><button class="plus" aria-label="${T('Ajouter','Add','إضافة')}" onclick="go('add')">+</button></div>
+ <div class="pills">${P.map(([k,f,e,a])=>`<button class="pill" aria-pressed="${flt===k}" onclick="flt='${k}';render(1)">${T(f,e,a)}</button>`).join('')}</div>
+ <div class="card">${l.length?l.map(m=>`<div class="li"><i class="ico">${m.k==='med'?'💊':'📅'}</i><div class="grow"><b>${esc(m.n)}</b><small>${when(m)}</small></div><button class="sw" role="switch" aria-checked="${m.on!==false}" aria-label="${esc(m.n)}" onclick="tg(${m.id})"></button>${xb('r',m.id)}</div>`).join(''):`<p class="mut">${T('Aucun rappel. Appuyez sur + pour en ajouter.','No reminders yet. Tap + to add one.','لا توجد تذكيرات. اضغط + للإضافة.')}</p>`}</div>`+nav();
+}
+function vAdd(){return back('rem')+`<h1>${T('Nouveau rappel','New reminder','تذكير جديد')}</h1>
+ <label>${T('Type','Type','النوع')}<select id="rk" onchange="$('#rt').type=this.value==='med'?'time':'datetime-local'"><option value="med">${T('Médicament','Medication','دواء')}</option><option value="appt">${T('Rendez-vous','Appointment','موعد')}</option></select></label>
+ <label>${T('Nom','Name')}<input id="rn"></label><label>${T('Heure','Time','الوقت')}<input id="rt" type="time"></label>
+ <button class="b" onclick="addRem()">${T('Enregistrer','Save')}</button>`+nav()}
+function vFam(){return `<h1>${T('Famille et contacts','Family & Contacts','العائلة وجهات الاتصال')}</h1><div class="card">${S.c.length?S.c.map((c,i)=>`<div class="li"><div class="av sm">${esc((c.n||'?')[0].toUpperCase())}</div><div class="grow"><b>${esc(c.n)}</b><small>${esc(c.r||'')}</small></div>${c.t?`<button class="call" aria-label="${T('Appeler ','Call ')}${esc(c.n)}" onclick="call(${i})">${ic('tel',22)}</button>`:''}${xb('c',i)}</div>`).join(''):`<p class="mut">${T('Aucun contact. Appuyez sur Ajouter.','No contacts yet. Tap Add Contact.','لا توجد جهات اتصال. اضغط إضافة.')}</p>`}</div><button class="b" onclick="go('addc')">+ ${T('Ajouter un contact','Add Contact','إضافة جهة اتصال')}</button>`+nav()}
+function vAddc(){return back('fam')+`<h1>${T('Nouveau contact','New contact','جهة اتصال جديدة')}</h1><label>${T('Nom','Name')}<input id="cn"></label><label>${T('Lien (fille, fils…)','Relation (daughter, son…)','صلة القرابة (ابنة، ابن…)')}<input id="cr"></label><label>${T('Téléphone','Phone')}<input id="ct" type="tel"></label><button class="b" onclick="addC()">${T('Enregistrer','Save')}</button>`+nav()}
+function vChk(){
+ const lb=lab(),ck=S.ck[D()],F=[['good','😊',lb.good],['okay','😐',lb.okay],['notgood','😟',lb.notgood]];
+ return `<h1 class="ctr">${T('Bilan du jour','Daily Check-In','الاطمئنان اليومي')}</h1><div class="hero"><div class="heart">${ic('chk',64)}</div><h2>${T('Comment allez-vous aujourd’hui ?','How are you feeling today?','كيف حالك اليوم؟')}</h2></div>
+ <div class="faces">${F.map(([k,e,l])=>`<button class="face" aria-pressed="${(pick||ck)===k}" onclick="pick='${k}';render(1)"><i>${e}</i>${l}</button>`).join('')}</div>
+ ${ck?`<p class="mut ctr">${T('Merci. Aujourd’hui : ','Thank you. Today: ')}<b>${esc(lb[ck]||ck)}</b></p>`:''}
+ <button class="b" onclick="sendCk()"${pick?'':' disabled'}>${T('Envoyer','Send','إرسال')}</button>`+nav()}
+function vHelp(){
+ const w=c=>esc(c.n||T('un proche','a relative'));
+ const cs=S.c.map((c,i)=>c.t?`<button class="b" onclick="call(${i})">${ic('tel',22)}${T('Appeler ','Call ')}${w(c)}</button><button class="b alt" onclick="sms(${i})">${T('Envoyer un message à ','Send a message to ')}${w(c)}</button>`:'').join('');
+ return back()+`<h1>${T('Je suis là','I’m here')}</h1><p>${T('Appuyez sur un bouton pour prévenir quelqu’un.','Press a button to let someone know.')}</p>${cs}${S.urg?`<button class="b bad" onclick="call('u')">${T('Urgence : appeler le ','Emergency: call ')}${esc(S.urg)}</button>`:''}${!cs&&!S.urg?`<p>${T('Aucun contact enregistré. Un proche doit ouvrir les Réglages.','No contacts saved. A relative needs to open Settings.')}</p>`:''}`+nav();
+}
+function vLang(){return back('set')+`<h1>${T('Langue','Language','اللغة')}</h1><div class="card">${[['fr','Français'],['en','English'],['ar','العربية']].map(([l,n])=>`<button class="li rowb" onclick="setLang('${l}')"><div class="grow"><b>${n}</b></div>${S.lang===l?'<b>✓</b>':''}</button>`).join('')}</div>`+nav()}
+function vSet(){
+ const row=(i,l,v,f)=>`<button class="li rowb" onclick="${f}"><i class="ico">${i}</i><div class="grow"><b>${l}</b><small>${v}</small></div><span class="chev">›</span></button>`;
+ const SZ=[['Normal','Normal','عادي'],['Grand','Large','كبير'],['Très grand','Extra large','كبير جدا']][S.sz];
+ return `<h1>${T('Réglages','Settings')}</h1>${voiceWarn()}
+ <div class="card">${row('🌐',T('Langue','Language','اللغة'),({fr:'Français',en:'English',ar:'العربية'})[S.lang],"go('lang')")}${row('Aa',T('Taille du texte','Text Size','حجم النص'),T(...SZ),'cycSz()')}${sw('cd',T('Bilan du jour','Daily Check-In','الاطمئنان اليومي'))}${sw('nf',T('Notifications','Notifications','الإشعارات'))}</div>
+ <h2>${T('Pour la famille','For the family','للعائلة')}</h2>
+ <div class="card pad"><label>${T('Prénom','First name')}<input value="${esc(S.name)}" onchange="S.name=this.value.trim();save()" autocomplete="off"></label><label>${T('Numéro d’urgence du pays','Emergency number for your country')}<input type="tel" value="${esc(S.urg)}" onchange="S.urg=this.value.trim();save()"></label></div>
+ <button class="b alt" onclick="go('faq')">${T('Centre d’aide','Help center','مركز المساعدة')}</button>`+nav();
+}
+const hasVoice=()=>{try{const v=speechSynthesis.getVoices();return !v.length||v.some(x=>x.lang.toLowerCase().startsWith(S.lang))}catch(e){return true}};
+const voiceWarn=()=>hasVoice()?'':`<div class="alert"><b>${T('Voix manquante','Voice missing','الصوت غير متوفر')}</b><p>${T('Ce téléphone n’a pas de voix française. Voir le Centre d’aide.','This phone has no English voice. See the Help center.','هذا الهاتف لا يحتوي على صوت عربي. انظر مركز المساعدة.')}</p></div>`;
+function vFaq(){
+ return `<button class="back" onclick="go('set')">${T('Retour','Back')}</button><h1>${T('Centre d’aide','Help center','مركز المساعدة')}</h1><p>${T('Pour le proche qui installe l’application.','For the relative setting up the app.','لمن يقوم بإعداد التطبيق.')}</p>${voiceWarn()}
+ <h2>${T('Je n’entends pas la voix','I can’t hear the voice','لا أسمع الصوت')}</h2><ol>
+ <li>${T('Ouvrez les Réglages du téléphone, puis Système, puis Langues et saisie, puis Sortie de synthèse vocale.','Open the phone Settings, then System, then Languages & input, then Text-to-speech output.','افتح إعدادات الهاتف ثم النظام ثم اللغات والإدخال ثم إخراج تحويل النص إلى كلام.')}</li>
+ <li>${T('Choisissez Services vocaux Google, puis touchez la roue dentée.','Choose Speech Services by Google, then tap the gear icon.','اختر «خدمات الكلام من Google» ثم اضغط على أيقونة الترس.')}</li>
+ <li>${T('Touchez Installer les données vocales et choisissez la langue.','Tap Install voice data and pick the language.','اضغط «تثبيت بيانات الصوت» واختر اللغة.')}</li>
+ <li>${T('Revenez dans l’application et appuyez sur Parler.','Come back to the app and press Talk.','ارجع إلى التطبيق واضغط «تحدثي».')}</li></ol>
+ <h2>${T('Le micro ne répond pas','The microphone does not respond','الميكروفون لا يستجيب')}</h2>
+ <p>${T('Autorisez le micro quand le téléphone le demande. Parlez près du téléphone, dans une pièce calme. Si vous avez refusé : Réglages du téléphone, Applications, Companion, Autorisations, Micro.','Allow the microphone when the phone asks. Speak close to the phone in a quiet room. If you refused: phone Settings, Apps, Companion, Permissions, Microphone.','اسمح بالميكروفون عندما يطلب الهاتف ذلك. تحدث قرب الهاتف في مكان هادئ. إذا رفضت الإذن: إعدادات الهاتف ثم التطبيقات ثم Companion ثم الأذونات ثم الميكروفون.')}</p>
+ <h2>${T('Les rappels','Reminders','التذكيرات')}</h2>
+ <p>${T('Les rappels sonnent même quand l’application est fermée. Si rien ne sonne : Réglages du téléphone, Applications, Companion, Notifications, et autorisez aussi « Alarmes et rappels ».','Reminders ring even when the app is closed. If nothing rings: phone Settings, Apps, Companion, Notifications, and also allow “Alarms & reminders”.','تعمل التذكيرات حتى عندما يكون التطبيق مغلقا. إذا لم يرن شيء: إعدادات الهاتف ثم التطبيقات ثم Companion ثم الإشعارات، واسمح أيضا بـ «المنبهات والتذكيرات».')}</p>`;
+}
+try{speechSynthesis.onvoiceschanged=()=>{if(view==='faq')render()}}catch(e){}
+function render(k){const y=window.scrollY,f={home:vHome,rem:vRem,chk:vChk,fam:vFam,set:vSet,help:vHelp,faq:vFaq,add:vAdd,addc:vAddc,lang:vLang}[view];$('#app').innerHTML=f();window.scrollTo(0,k?y:0)}
+function setMsg(t){msg=t;const e=$('#st');if(e)e.textContent=t}
+function take(i){S.tk[D()+':'+i]=1;save();say(T('Très bien, c’est noté.','Good, noted.'));render()}
+function tg(id){const m=S.rem.find(x=>x.id===id);m.on=m.on===false;save();render(1)}
+function del(t,id){const k=t+id;if(armed!==k){armed=k;return render(1)}armed='';if(t==='r')S.rem=S.rem.filter(m=>m.id!==id);else S.c.splice(id,1);save();render(1)}
+function addRem(){const k=$('#rk').value,n=$('#rn').value.trim(),t=$('#rt').value;if(!n||!t){(n?$('#rt'):$('#rn')).focus();return}S.rem.push(k==='med'?{id:Date.now(),n,t,k,on:true}:{id:Date.now(),n,d:t,k,on:true});save();flt='all';go('rem')}
+function addC(){const n=$('#cn').value.trim(),t=$('#ct').value.trim();if(!n||!t){(n?$('#ct'):$('#cn')).focus();return}S.c.push({n,t,r:$('#cr').value.trim()});save();go('fam')}
+function cycSz(){S.sz=(S.sz+1)%3;save();applySz();render(1)}
+function sayTime(){const t=S.lang==='en'?'It is '+hm()+'.':S.lang==='ar'?'الساعة '+hm():'Il est '+hm().replace(':',' heures ')+'.';setMsg(t);say(t)}
+function sendCk(){if(!pick)return;const v=pick;S.ck[D()]=v;save();pick='';
+ if(v==='notgood'){say(T('Je suis désolée. Vous pouvez appeler quelqu’un avec les boutons.','I’m sorry. You can call someone with the buttons.'));go('help')}
+ else{say(v==='good'?T('Je suis contente de l’entendre.','I’m glad to hear it.'):T('Merci, c’est noté.','Thank you, noted.','شكرا، تم تسجيل ذلك.'));render()}}
+function checkin(v){pick=v;sendCk()}
+function call(i){const t=i==='u'?S.urg:S.c[i].t;location.href='tel:'+num(t)}
+function sms(i){location.href='sms:'+num(S.c[i].t)+'?body='+encodeURIComponent(T('Bonjour, je ne me sens pas bien. Pouvez-vous m’appeler ?','Hello, I’m not feeling well. Can you call me?'))}
+function handle(t){
+ const i=S.c.findIndex(c=>c.n&&c.t&&t.includes(c.n.toLowerCase()));
+ if(i>=0&&/appel|téléphon|call|phone|ring|اتصل|كلم|هاتف/.test(t)){say(T('J’appelle ','Calling ')+S.c[i].n);setTimeout(()=>call(i),1200)}
+ else if(/m[ée]dic|pilule|cachet|comprim|pill|tablet|دواء|أدوية|ادوية|حبة|حبوب/.test(t)){const l=S.rem.filter(m=>m.k==='med'&&m.n).map(m=>m.n+T(' à ',' at ')+m.t);say(l.length?T('Vos médicaments : ','Your medications: ')+l.join(', '):T('Je n’ai pas de médicament enregistré.','I have no medication saved.'));go('rem')}
+ else if(/pas bien|\bmal\b|aide|secours|tomb|chute|urgence|help|hurt|pain|fall|fell|emergency|not well|unwell|sick|مساعدة|ساعد|نجدة|طوارئ|ألم|وجع|سقطت|تعبت|تعبان|مريض|لست بخير/.test(t)){say(T('Je suis là. Appuyez sur un bouton pour prévenir quelqu’un.','I’m here. Press a button to let someone know.'));go('help')}
+ else if(/heure|time|الساعة|وقت/.test(t)){say(S.lang==='en'?'It is '+hm()+'.':S.lang==='ar'?'الساعة '+hm():'Il est '+hm().replace(':',' heures ')+'.')}
+ else if(/bien|good|fine|great|well|بخير|تمام|الحمد/.test(t)){checkin('good')}
+ else{const r=T('Je n’ai pas compris. Dites : appelle un proche, mes médicaments, ou j’ai besoin d’aide.','I didn’t understand. Say: call a relative, my medications, or I need help.');setMsg(r);say(r)}
+}
+function listen(){if(N&&N.SpeechRecognition)return listenNative();
+ const R=window.SpeechRecognition||window.webkitSpeechRecognition,m=$('#mic'),no=T('La voix ne marche pas ici. Utilisez les gros boutons.','Voice doesn’t work here. Use the big buttons.');
+ if(!R){setMsg(no);return}
+ try{const r=new R();r.lang=S.lang==='ar'?'ar-TN':L();
+  r.onresult=e=>handle(e.results[0][0].transcript.toLowerCase());
+  r.onerror=()=>setMsg(T('Je n’ai pas entendu. Appuyez et parlez.','I didn’t hear you. Press and speak.'));
+  r.onend=()=>m&&m.classList.remove('on');
+  m.classList.add('on');setMsg(T('Je vous écoute…','I’m listening…'));r.start()}
+ catch(e){setMsg(no)}
+}
+setInterval(()=>{const dm=due(),k=dm.map(m=>m.i).join();
+ dm.forEach(m=>{const x=D()+m.i;if(!said[x]){said[x]=1;say(T('C’est l’heure de prendre ','It’s time to take ')+m.n+'.')}});
+ if(k!==last){last=k;if(view==='home')render()}},30000);
+const N=(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform())?{LocalNotifications:Capacitor.registerPlugin('LocalNotifications'),SpeechRecognition:Capacitor.registerPlugin('SpeechRecognition')}:null;
+async function sched(){
+ const LN=N&&N.LocalNotifications;if(!LN)return;
+ try{
+  const p=await LN.requestPermissions();if(p.display!=='granted')return;
+  await LN.createChannel({id:'rem',name:T('Rappels','Reminders','التذكيرات'),importance:5,vibration:true});
+  const q=await LN.getPending();if(q.notifications.length)await LN.cancel({notifications:q.notifications});
+  if(S.nf===false)return;
+  const A=S.rem.filter(m=>m.k==='med'&&m.on!==false&&m.n&&m.t).map((m,i)=>{const [h,mi]=m.t.split(':').map(Number);return{id:1000+i,title:'Companion',body:T('C’est l’heure : ','It’s time: ')+m.n,channelId:'rem',schedule:{on:{hour:h,minute:mi},allowWhileIdle:true}}});
+  S.rem.filter(m=>m.k==='appt'&&m.on!==false&&m.d&&new Date(m.d)>new Date()).forEach((m,i)=>A.push({id:2000+i,title:'Companion',body:m.n,channelId:'rem',schedule:{at:new Date(m.d),allowWhileIdle:true}}));
+  if(A.length)await LN.schedule({notifications:A});
+ }catch(e){}
+}
+async function listenNative(){
+ const SR=N.SpeechRecognition,m=$('#mic'),again=T('Je n’ai pas entendu. Appuyez et parlez.','I didn’t hear you. Press and speak.','لم أسمعك. اضغطي وتحدثي.');
+ try{
+  const p=await SR.requestPermissions();if(p.speechRecognition!=='granted'){setMsg(again);return}
+  m.classList.add('on');setMsg(T('Je vous écoute…','I’m listening…','أنا أستمع…'));
+  const r=await SR.start({language:S.lang==='ar'?'ar-TN':L(),maxResults:1,popup:false,partialResults:false});
+  m.classList.remove('on');const t=(r.matches&&r.matches[0])||'';t?handle(t.toLowerCase()):setMsg(again);
+ }catch(e){m.classList.remove('on');setMsg(again)}
+}
+render();sched();
+</script>
+</body>
+</html>
